@@ -5,6 +5,7 @@ import { SignJWT } from 'jose';
 
 export async function POST(request) {
   const password = process.env.DASHCLAW_LOCAL_ADMIN_PASSWORD;
+  const localOrgId = process.env.DASHCLAW_LOCAL_ADMIN_ORG || process.env.DASHCLAW_API_KEY_ORG || 'org_default';
   if (!password) {
     return new NextResponse(null, { status: 404 });
   }
@@ -35,7 +36,7 @@ export async function POST(request) {
     const token = await new SignJWT({
       sub: 'local-admin',
       userId: 'usr_local_admin',
-      orgId: 'org_default',
+      orgId: localOrgId,
       role: 'admin',
       plan: 'free',
       provider: 'local'
